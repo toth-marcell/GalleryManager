@@ -1,8 +1,6 @@
-﻿using System.Configuration;
-using System.Data;
-using System.Windows;
-using GalleryManager.Model;
+﻿using GalleryManager.Model;
 using GalleryManager.ViewModel;
+using System.Windows;
 
 namespace GalleryManager
 {
@@ -15,7 +13,7 @@ namespace GalleryManager
         private GalleryViewModel _viewModel;
         private MainWindow _window;
 
-        public App() 
+        public App()
         {
             Startup += App_Startup;
         }

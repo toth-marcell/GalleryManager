@@ -3,10 +3,37 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:GalleryManager" xmlns:view="clr-namespace:GalleryManager.View"
+        xmlns:local="clr-namespace:GalleryManager"
+        xmlns:view="clr-namespace:GalleryManager.View"
+        xmlns:viewmodel="clr-namespace:GalleryManager.ViewModel"
+        d:DataContext="{d:DesignInstance Type=viewmodel:GalleryViewModel}"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="1024">
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width=".5*"/>
+            <ColumnDefinition Width=".5*"/>
+            <ColumnDefinition Width=".5*"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <view:ArtDisplay DataContext="{Binding Artwork0}"/>
+        <view:ArtDisplay Grid.Column="1" DataContext="{Binding Artwork1}"/>
+        <view:ArtDisplay Grid.Column="2" DataContext="{Binding Artwork2}"/>
+        <view:ArtDisplay Grid.Row="1" DataContext="{Binding Artwork3}"/>
+        <view:ArtDisplay Grid.Row="1" Grid.Column="1" DataContext="{Binding Artwork4}"/>
+        <view:ArtDisplay Grid.Row="1" Grid.Column="2" DataContext="{Binding Artwork5}"/>
+        <ScrollViewer Grid.Column="3" Grid.RowSpan="2">
+            <ItemsControl ItemsSource="{Binding AllArtworks}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <view:ArtworkListItem/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
     </Grid>
 </Window>
